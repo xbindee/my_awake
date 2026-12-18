@@ -1,139 +1,95 @@
 # Awake
 
-Sound familiar?
+这些情况是否熟悉？
 
-- You stop typing for five minutes to read a long document or take a phone call, and Teams turns you yellow
-  and tells everyone you're **Away**.
-- You start a big download, a backup or a long build, come back an hour later and find the PC went to sleep
-  halfway through.
-- You're giving a presentation, following a video tutorial or watching a log scroll by, and the screen keeps
-  going dark.
-- You connect to your office PC from home, only to find it asleep. (Awake can't wake a PC that's already
-  asleep, so leave it Active on the office PC before you head home, and keep *Pause while the PC
-  is locked* turned off.)
-- You changed the power settings "just for today" and forgot to change them back.
-- You want the PC to stay awake during working hours but sleep at night and over the weekend.
+- 停下来看文档或接电话五分钟，Teams 就把你标成黄色，并告诉所有人你**离开**了。
+- 开始下载、备份或长时间编译后离开，回来发现电脑中途休眠了。
+- 做演示、看教程或盯着日志滚动时，屏幕总是自己变暗。
+- 从家里远程连接办公室电脑，却发现它已经休眠。Awake 无法唤醒已经休眠的电脑，所以离开前请先在办公室电脑上保持“活动”，并关闭*电脑锁定时暂停*。
+- 为了“今天这一次”改了电源设置，事后又忘了改回来。
 
-Awake sorts all of this out with one click, and undoes it just as easily.
+Awake 用一次点击就能处理这些情况，也可以同样轻松地恢复原状。
 
-Awake is a small Windows tray app that keeps your PC awake. While it's on, the PC won't go to sleep, the
-screen stays on, and chat apps such as Teams keep showing you as available. When you're done, one click turns
-it off and Windows goes back to normal.
+Awake 是一个很小的 Windows 托盘程序，用来让电脑保持唤醒。开启后，电脑不会进入睡眠，屏幕保持点亮，Teams 等聊天软件也会继续显示你在线。用完关掉后，Windows 会恢复原来的电源行为。
 
-It's a single portable `.exe`: no installer, no runtime to install, no background service. It uses practically
-no CPU and very little memory. The interface is in Simplified Chinese.
+它是一个便携的 `.exe`：不用安装，不用额外运行库，也没有后台服务。占用的 CPU 和内存都很少。界面为简体中文。
 
-## Features
+## 功能
 
-- The notification-area icon tells you what's going on at a glance:
-  - a **coffee cup** while Awake is running;
-  - a **red ball** only after Awake has been turned off.
-- Keep the PC awake until you say otherwise (**活动**).
-- Several ways to keep the PC awake, including one that lets the screen turn off while downloads and backups keep
-  running (see [Settings](#settings)).
-- Optionally pauses while the PC is locked or running on battery.
-- Light and dark mode that follow Windows, high contrast support, and sharp text at any display scaling.
-- Settings stay in `Awake.ini` next to the exe. Awake does not create a settings folder anywhere else.
-- Runs on Windows 10 1809 or later and Windows 11, on x64 and ARM64 PCs.
+- 通知区域图标一眼就能看出当前状态：
+  - Awake 正在运行时显示**咖啡杯**；
+  - 只有程序停止运行后才显示**红色圆球**。
+- 让电脑保持唤醒，直到你自己关掉（**活动**）。
+- 提供多种保持唤醒的方式，其中一种允许屏幕关闭，同时让下载和备份继续运行（见[设置](#设置)）。
+- 可选：电脑锁定时暂停，或使用电池时暂停。
+- 浅色和深色模式可跟随 Windows，支持高对比度，并在任意显示缩放下保持文字清晰。
+- 设置保存在 exe 旁边的 `Awake.ini` 中。Awake 不会在其他位置创建设置文件夹。
+- 支持 Windows 10 1809 及更高版本、Windows 11，以及 x64 和 ARM64 电脑。
 
-## Getting started
+## 开始使用
 
-Awake lives at [github.com/salvatoremeschini/awake](https://github.com/salvatoremeschini/awake). Download the
-latest version from the [Releases page](https://github.com/salvatoremeschini/awake/releases). There are
-four zips that all work the same way:
+本项目位于 [github.com/xbindee/my_awake](https://github.com/xbindee/my_awake)。每次推送到 `main` 后，GitHub Actions 会生成四个压缩包，用法相同。在 [Actions](https://github.com/xbindee/my_awake/actions) 页面打开对应构建，下载 artifact 即可。
 
-| Zip | For |
+| 压缩包 | 适用电脑 |
 |---|---|
-| [`Awake-mingw-x64.zip`](https://github.com/salvatoremeschini/awake/releases/latest/download/Awake-mingw-x64.zip) | Most PCs (Intel or AMD, 64-bit). Pick this one if you're not sure. |
-| [`Awake-msvc-x64.zip`](https://github.com/salvatoremeschini/awake/releases/latest/download/Awake-msvc-x64.zip) | Intel or AMD, 64-bit, built with Visual Studio (MSVC) |
-| [`Awake-msvc-arm64.zip`](https://github.com/salvatoremeschini/awake/releases/latest/download/Awake-msvc-arm64.zip) | ARM PCs (Snapdragon, Windows on ARM) |
-| [`Awake-intel-x64.zip`](https://github.com/salvatoremeschini/awake/releases/latest/download/Awake-intel-x64.zip) | Intel or AMD, 64-bit, built with Intel oneAPI |
+| `mingw-x64` | 大多数电脑（Intel 或 AMD，64 位）。不确定时选这个。 |
+| `msvc-x64` | Intel 或 AMD，64 位，使用 Visual Studio（MSVC）编译 |
+| `msvc-arm64` | ARM 电脑（Snapdragon、Windows on ARM） |
+| `intel-x64` | Intel 或 AMD，64 位，使用 Intel oneAPI 编译 |
 
-Unzip it anywhere: there's nothing to install. Then run `Awake.exe`. No window opens; look for the coffee cup in the notification area instead. Windows 11 puts new icons
-in the overflow area (behind the `^` arrow), so on Windows 11 22H2 or later Awake moves its icon next to the clock
-the first time it runs from a folder. It does this only once: if you hide the icon again, for example in Windows
-Settings > Personalization > Taskbar > Other system tray icons, Awake leaves it hidden. The first time you run it,
-Awake also shows a short notification to help you find it.
+解压到任意目录即可，无需安装。然后运行 `Awake.exe`。程序不会弹出主窗口，请到通知区域找咖啡杯图标。Windows 11 会把新图标放进溢出区域（`^` 箭头后面），因此在 Windows 11 22H2 及更高版本上，Awake 第一次从某个文件夹运行时，会把图标移到时钟旁边。这个操作只做一次：如果你之后再次隐藏图标，例如在 Windows 设置 > 个性化 > 任务栏 > 其他系统托盘图标中隐藏，Awake 会保持隐藏。第一次运行时，Awake 还会弹出一条简短通知，方便你找到它。
 
-Click the icon with either mouse button (or select it with the keyboard and press Enter) to open the menu:
+用鼠标左键或右键单击图标（或用键盘选中后按 Enter）即可打开菜单：
 
-| Menu item | What it does |
+| 菜单项 | 作用 |
 |---|---|
-| 活动 | Keeps the PC awake until you turn it off. Click it again to turn Awake off. |
-| 立即关闭屏幕 | Turns the screen off a second later; any key or mouse movement turns it back on. Shown only when the method doesn't press keys (see *保持唤醒* below), because a key press would turn the screen straight back on. |
-| 设置… | Opens the Settings window. |
-| 退出 | Closes Awake. Windows goes back to its normal power settings. |
+| 活动 | 让电脑保持唤醒，直到你关掉。再点一次即可关闭 Awake。 |
+| 立即关闭屏幕 | 约一秒后关闭屏幕；按任意键或移动鼠标即可重新点亮。仅当当前方式不会按键时显示（见下文*保持唤醒*），因为按键会立刻把屏幕重新打开。 |
+| 设置… | 打开设置窗口。 |
+| 退出 | 关闭 Awake。Windows 恢复原来的电源设置。 |
 
-Clicking the item that's already ticked turns it off. Hover over the icon to see
-what Awake is doing, for example "Awake：活动".
+再次点击已经勾选的项目会把它关掉。把鼠标悬停在图标上，可以看到 Awake 正在做什么，例如“Awake：活动”。
 
-If you start `Awake.exe` while it's already running, it simply opens Settings in the copy that's running.
+如果 Awake 已经在运行，再次启动 `Awake.exe` 只会打开正在运行的那一份的设置窗口。
 
-Command-line options:
+命令行选项：
 
-- `--settings` opens the Settings window once Awake has started.
-- `--autostart` is what the "Start Awake when I sign in" entry uses. It skips the first-run notification, and if
-  Awake is already running, this second copy just exits instead of opening Settings.
+- `--settings`：Awake 启动后打开设置窗口。
+- `--autostart`：登录时启动所用的参数。它会跳过首次运行通知；如果 Awake 已经在运行，这一份会直接退出，而不会打开设置。
 
-## Settings
+## 设置
 
-The Settings window has a tab for each group of options down the left-hand side. Press Ctrl+Tab and
-Ctrl+Shift+Tab to move between tabs. **Save** applies everything straight away, with no need to restart; **Cancel**,
-Esc or closing the window throws your changes away.
+设置窗口左侧是各个选项分组。可用 Ctrl+Tab 和 Ctrl+Shift+Tab 在分组之间切换。**保存**会立即生效，无需重启；**取消**、Esc 或关闭窗口会丢弃本次修改。
 
-**General**
+**常规**
 
-- *Theme*: System default, Light or Dark.
-- *Start Awake when I sign in to Windows*: adds Awake to (or removes it from) your startup apps. The entry points
-  at the `Awake.exe` that is running now, so moving the program and starting it again updates the path. If you've
-  turned it off in Task Manager, Settings tells you so rather than quietly overriding your choice.
-- *Notification area icons*: **Show all icons** makes every icon in the notification area visible next to the
-  clock, not just Awake's, including the ones you hid on purpose. It works straight away (Save and Cancel don't
-  affect it), and the line under the button says how many icons it changed. There's no undo: hide an icon again in
-  Windows Settings > Personalization > Taskbar > Other system tray icons. Apps you install or update later can
-  still start hidden. The row is shown on Windows 11 22H2 and later only.
+- *主题*：系统默认、浅色或深色。
+- *登录 Windows 时启动 Awake*：把 Awake 加入或移出开机启动项。启动项会指向当前正在运行的 `Awake.exe`，因此把程序挪到新位置后再启动一次，路径就会更新。如果你在任务管理器里关掉了它，设置页会提示这一点，而不会悄悄改回你的选择。
+- *通知区域图标*：**显示所有图标**会让通知区域里的所有图标都显示在时钟旁边，不只是 Awake 的图标，也包括你特意隐藏的图标。它会立刻生效（保存和取消都不影响），按钮下方会显示改了多少个图标。这个操作没有撤销：需要再次隐藏时，到 Windows 设置 > 个性化 > 任务栏 > 其他系统托盘图标中操作。之后安装或更新的应用仍可能默认隐藏。这一项只在 Windows 11 22H2 及更高版本显示。
 
-**Keep awake**
+**保持唤醒**
 
-- *Pretend I'm still using the PC* (the default): every so often, while you're not touching the keyboard or mouse,
-  Awake presses a key that no program uses. Windows and apps such as Teams think you're still there, so there's no
-  sleep, no screen saver and no "Away" status. It never does this while you're typing or moving the mouse.
-- *Just keep the PC and screen on*: Awake asks Windows not to sleep or turn the screen off, without pressing any
-  keys. The screen saver, the automatic lock and the "Away" status in chat apps can still kick in. You can see
-  the request by running `powercfg /requests` in an administrator command prompt.
-- *Keep the PC on, but let the screen turn off*: like the previous one, but Awake only asks Windows not to sleep,
-  so the screen turns off after the usual timeout while downloads, backups and other programs keep running. Chat
-  apps will show you as "Away". If *Pause while the PC is locked* is also on and Windows locks when the screen
-  turns off, the PC can sleep once it locks.
-- *Both (strongest)*: uses *Pretend I'm still using the PC* and *Just keep the PC and screen on* at once.
-- *Key to use*: F13 to F24 (F15 is the default), an invisible mouse nudge that doesn't move the pointer, or a
-  custom virtual-key code in hexadecimal. Keys that could cause trouble (mouse buttons, Windows, Alt, Shift, Ctrl,
-  the Menu key, the lock keys, Print Screen, Pause, Sleep, the IME keys, and the media, volume, browser and app
-  launch keys) aren't accepted.
-- *Press and release the key fully*: normally Awake only sends the "key released" signal, which programs ignore.
-  Only turn this on if your PC still goes to sleep.
-- *Act after I've been idle for*: how many seconds without keyboard or mouse input before Awake steps in
-  (10 to 590, 50 by default). The shortest sleep and screen timeouts Windows offers are one minute.
+- *假装我仍在使用电脑*（默认）：当你没有触碰键盘或鼠标时，Awake 会每隔一段时间按下一个任何程序都不使用的键。Windows 和 Teams 等应用会认为你仍在电脑前，因此不会进入睡眠、不会启动屏幕保护程序，也不会显示“离开”状态。你正在打字或移动鼠标时，它不会这样做。
+- *仅使电脑和屏幕保持开启*：Awake 请求 Windows 不要进入睡眠或关闭屏幕，而不会按下任何键。屏幕保护程序、自动锁定以及聊天应用中的“离开”状态仍可能出现。可以在管理员命令提示符中运行 `powercfg /requests` 查看这项请求。
+- *保持电脑开启，但允许关闭屏幕*：与上一项类似，但 Awake 只请求 Windows 不要进入睡眠，因此屏幕会在平常的超时后关闭，下载、备份和其他程序会继续运行。聊天应用会显示你为“离开”。如果同时开启了*电脑锁定时暂停*，并且 Windows 在屏幕关闭时锁定，电脑可能在锁定后进入睡眠。
+- *两者同时使用（最强）*：同时使用*假装我仍在使用电脑*和*仅使电脑和屏幕保持开启*。
+- *要使用的键*：F13 到 F24（默认 F15）、不会移动指针的不可见鼠标微移，或十六进制的自定义虚拟键码。可能造成麻烦的键不会被接受，包括鼠标按钮、Windows、Alt、Shift、Ctrl、菜单键、锁定键、Print Screen、Pause、Sleep、输入法键，以及媒体、音量、浏览器和应用启动键。
+- *完整地按下并释放该键*：通常 Awake 只发送“键已释放”信号，程序会忽略该信号。仅当电脑仍会进入睡眠时才开启此选项。
+- *空闲达到以下时间后开始工作*：未使用键盘或鼠标多少秒后 Awake 开始介入（10 到 590，默认 50）。Windows 提供的最短睡眠和关屏超时是一分钟。
 
-**Pause**
+**暂停**
 
-- *Pause while the PC is locked*: lets the PC sleep as usual while it's locked.
-- *Only when plugged in*: Awake does nothing while the PC is running on battery. On PCs without a battery the
-  option is greyed out.
+- *电脑锁定时暂停*：电脑锁定时可以正常进入睡眠。
+- *仅在接通电源时运行*：电脑使用电池供电时，Awake 不执行任何操作。没有电池的电脑上，这一项会显示为灰色。
 
-### Where your settings live
+### 设置文件放在哪里
 
-Awake always reads and writes `Awake.ini` in the same folder as `Awake.exe`. It does not create `%APPDATA%\Awake`
-or any other settings folder. The folder that holds the exe must be writable. It's a plain UTF-8 text file; if you
-edit it by hand and get something wrong, Awake falls back to the default value instead of refusing to start.
-When *Start Awake when I sign in* is on, the startup entry is updated to the `Awake.exe` that is running now.
+Awake 始终读写与 `Awake.exe` 同一目录下的 `Awake.ini`。它不会创建 `%APPDATA%\Awake`，也不会创建其他设置文件夹。存放 exe 的文件夹必须可写。这是一个普通的 UTF-8 文本文件；如果你手动编辑时写错了某项，Awake 会回退到默认值，而不会拒绝启动。
+开启*登录 Windows 时启动 Awake*后，启动项会更新为当前正在运行的 `Awake.exe`。
 
-### What's in Awake.ini
+### Awake.ini 里有什么
 
-Settings saves everything at once, so you rarely need to touch the file. If you do, close Awake first: it rewrites
-the whole file when it saves, which also drops any comments you added. A value Awake doesn't understand keeps its
-default, and unknown keys are ignored. Switches take `1` or `0` (`true`/`false`, `yes`/`no` and `on`/`off` work
-too), and anything after a `;` is a comment.
+设置窗口会一次保存全部内容，所以通常不需要手动改这个文件。如果要改，请先关闭 Awake：它保存时会重写整个文件，你加上的注释也会被去掉。Awake 无法识别的值会保持默认，未知的键会被忽略。开关可以使用 `1` 或 `0`（`true`/`false`、`yes`/`no` 和 `on`/`off` 也可以），`;` 后面的内容是注释。
 
 ```ini
 [General]
@@ -146,34 +102,32 @@ Key=F15
 IdleSeconds=50
 ```
 
-| Section | Key | What it holds | Default |
+| 节 | 键 | 含义 | 默认值 |
 |---|---|---|---|
-| `[Awake]` | `FirstRunDone` | `1` once the first-run notification has been shown. | `0` |
-| | `SchemaVersion` | The file format version, written by Awake for future use. | `1` |
-| `[General]` | `Theme` | `System`, `Light` or `Dark`. | `System` |
-| `[KeepAwake]` | `Mode` | `Off` or `Active`. | `Active` |
-| | `Method` | `Input` (*Pretend I'm still using the PC*), `PowerRequest` (*Just keep the PC and screen on*), `SystemOnly` (*Keep the PC on, but let the screen turn off*) or `Both`. | `Input` |
-| | `Key` | `F13` to `F24`, `MouseNudge`, or a virtual-key code in hexadecimal such as `0x7E`. Keys that could cause trouble are refused. | `F15` |
-| | `FullKeyPress` | `1` sends a full key press instead of only the key release. | `0` |
-| | `IdleSeconds` | Seconds of inactivity before Awake steps in, `10` to `590`. | `50` |
-| | `PauseWhenLocked` | `1` lets the PC sleep while it's locked. | `0` |
-| | `OnlyOnAC` | `1` makes Awake do nothing on battery. | `0` |
-| `[Windows]` | `SettingsPos` | Where the Settings window was last closed: `x,y,width,height` in screen pixels. | Centred on the monitor with the mouse pointer |
+| `[Awake]` | `FirstRunDone` | 首次运行通知已经显示过时为 `1`。 | `0` |
+| | `SchemaVersion` | 文件格式版本，由 Awake 写入，供以后使用。 | `1` |
+| `[General]` | `Theme` | `System`、`Light` 或 `Dark`。 | `System` |
+| `[KeepAwake]` | `Mode` | `Off` 或 `Active`。 | `Active` |
+| | `Method` | `Input`（*假装我仍在使用电脑*）、`PowerRequest`（*仅使电脑和屏幕保持开启*）、`SystemOnly`（*保持电脑开启，但允许关闭屏幕*）或 `Both`。 | `Input` |
+| | `Key` | `F13` 到 `F24`、`MouseNudge`，或十六进制虚拟键码，例如 `0x7E`。可能造成麻烦的键会被拒绝。 | `F15` |
+| | `FullKeyPress` | `1` 表示发送完整按键，而不只是按键释放。 | `0` |
+| | `IdleSeconds` | Awake 介入前的空闲秒数，范围为 `10` 到 `590`。 | `50` |
+| | `PauseWhenLocked` | `1` 表示电脑锁定时允许进入睡眠。 | `0` |
+| | `OnlyOnAC` | `1` 表示使用电池时 Awake 不执行任何操作。 | `0` |
+| `[Windows]` | `SettingsPos` | 设置窗口上次关闭时的位置：屏幕像素中的 `x,y,width,height`。 | 在鼠标所在显示器上居中 |
 
-## For developers
+## 开发者
 
-Want to build Awake yourself, find your way around the source code, or see how it keeps the PC awake? That's all in
-[DEVELOPMENT.md](https://github.com/salvatoremeschini/awake/blob/main/DEVELOPMENT.md).
+如果要自己编译 Awake、了解源码结构，或查看它如何让电脑保持唤醒，请阅读 [DEVELOPMENT.md](DEVELOPMENT.md)。
 
-## What's new
+## 更新记录
 
-Each version's new features, changes and fixes are listed in
-[CHANGELOG.md](https://github.com/salvatoremeschini/awake/blob/main/CHANGELOG.md).
+各版本的新功能、变更和修复见 [CHANGELOG.md](CHANGELOG.md)。
 
-## License
+## 许可证
 
-Awake is released under the MIT License. See [LICENSE](LICENSE).
+Awake 以 MIT 许可证发布。详见 [LICENSE](LICENSE)。
 
 Copyright (c) 2026 [Salvatore Meschini](https://github.com/salvatoremeschini)
 
-The coffee-cup icon is [Martin Berube's coffee icon](https://www.iconarchive.com/show/food-icons-by-martin-berube/coffee-icon.html), used as freeware.
+咖啡杯图标来自 [Martin Berube 的咖啡图标](https://www.iconarchive.com/show/food-icons-by-martin-berube/coffee-icon.html)，按免费软件使用。

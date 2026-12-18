@@ -57,14 +57,13 @@ in a few other folders where oneAPI is commonly unpacked on drives C:, D: and E:
 `AWAKE_ONEAPI_ROOT`. With `all`, any toolchain that isn't installed is skipped with a warning. `analyze` and `asan`
 are MSVC only, and ARM64 tests are built but only run on an ARM64 PC.
 
-Builds are incremental. Intermediate files go to `build\<toolchain>-<arch>-<config>\`, and release builds are
-copied to `dist\<toolchain>-<arch>\` along with `LICENSE`, the README and its screenshots
-(in `docs\`). When it's done, the script
+Builds are incremental. Intermediate files go to `build\<toolchain>-<arch>-<config>\`, and release builds copy
+only `Awake.exe` to `dist\<toolchain>-<arch>\`. When it's done, the script
 prints a table with the result, exe size and build time for each build. `clean.cmd` deletes `build\` and `dist\`
 for every toolchain in one go.
 
 You can also open `Awake.slnx` in Visual Studio (see [Requirements](#requirements)). The project puts release
-builds in the same `dist\msvc-<arch>\` folders, with `LICENSE`, the README and its screenshots.
+builds in the same `dist\msvc-<arch>\` folders.
 
 Debug and AddressSanitizer builds understand `--selftest`: Awake opens and closes Settings (visiting every tab)
 200 times, then checks that GDI objects, USER objects, handles and private memory are back where they started.

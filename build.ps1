@@ -585,14 +585,6 @@ function Invoke-OneBuild([string]$tc, [string]$arch, [string]$config, [string]$t
             # Copy-Item does not create the destination folder. The old languages copy used to create it.
             New-Item -ItemType Directory -Force -Path $distDir | Out-Null
             Copy-Item -LiteralPath $appExe -Destination $distDir -Force
-            Copy-Item -LiteralPath (Join-Path $Root 'LICENSE') -Destination $distDir -Force
-            Copy-Item -LiteralPath (Join-Path $Root 'README.md') -Destination $distDir -Force
-            # docs\ holds the README's screenshots.
-            $distDocs = Join-Path $distDir 'docs'
-            New-Item -ItemType Directory -Force -Path $distDocs | Out-Null
-            Get-ChildItem -Path $distDocs -Filter '*.png' -File | Remove-Item -Force
-            $shots = @(Get-ChildItem -Path (Join-Path $Root 'docs\*.png') -File -ErrorAction SilentlyContinue)
-            if ($shots.Count -gt 0) { Copy-Item -Path (Join-Path $Root 'docs\*.png') -Destination $distDocs -Force }
         }
         if ($result.Warnings -gt 0) { $result.Status = 'ok (warnings)' }
     }

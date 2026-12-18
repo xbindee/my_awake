@@ -134,14 +134,6 @@
       <OptimizeReferences>true</OptimizeReferences>
       <LinkTimeCodeGeneration>UseLinkTimeCodeGeneration</LinkTimeCodeGeneration>
     </Link>
-    <PostBuildEvent>
-      <Message>Copying LICENSE, README.md and its screenshots to $(OutDir)</Message>
-      <Command>copy /y "$(ProjectDir)LICENSE" "$(OutDir)" &gt;nul
-copy /y "$(ProjectDir)README.md" "$(OutDir)" &gt;nul
-if exist "$(OutDir)docs\*.png" del /q "$(OutDir)docs\*.png"
-xcopy /y /i /q "$(ProjectDir)docs\*.png" "$(OutDir)docs\" &gt;nul
-exit /b 0</Command>
-    </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="src\app\app.cpp" />

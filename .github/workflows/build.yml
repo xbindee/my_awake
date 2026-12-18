@@ -99,8 +99,7 @@ jobs:
         shell: cmd
         run: build.cmd ${{ matrix.toolchain }} ${{ matrix.arch }} release test
 
-      # Release zips carry no version (Awake-mingw-x64.zip), so the README can link to
-      # releases/latest/download/<name> and never needs updating. The folder inside keeps the version.
+      # Release zips carry no version (Awake-mingw-x64.zip). The folder inside keeps the version.
       # Builds that are not releases keep the version and commit in the zip name.
       - name: Package
         shell: pwsh
