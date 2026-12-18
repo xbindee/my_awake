@@ -582,6 +582,8 @@ function Invoke-OneBuild([string]$tc, [string]$arch, [string]$config, [string]$t
 
         # --- Dist --------------------------------------------------------------------------------------------
         if ($config -eq 'release') {
+            # Copy-Item does not create the destination folder. The old languages copy used to create it.
+            New-Item -ItemType Directory -Force -Path $distDir | Out-Null
             Copy-Item -LiteralPath $appExe -Destination $distDir -Force
             Copy-Item -LiteralPath (Join-Path $Root 'LICENSE') -Destination $distDir -Force
             Copy-Item -LiteralPath (Join-Path $Root 'README.md') -Destination $distDir -Force
