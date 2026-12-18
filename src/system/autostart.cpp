@@ -66,19 +66,8 @@ void RepairPath(const wchar_t* exePath) {
     WBuf<kMaxPath + 32> want;
     BuildRunCommand(exePath, want);
     if (EqualsI(current, want.view())) return;
-    // Only follow the exe when the registered one is gone (it was moved). Starting another copy, such as a test
-    // build or a copy in Downloads, must not take over the user's startup entry.
-    std::wstring_view cmd(current);
-    std::wstring_view registered;
-    if (!cmd.empty() && cmd.front() == L'"') {
-        const size_t close = cmd.find(L'"', 1);
-        registered = close == std::wstring_view::npos ? cmd.substr(1) : cmd.substr(1, close - 1);
-    } else {
-        registered = cmd.substr(0, cmd.find(L' '));
-    }
-    WBuf<kMaxPath> path(registered);
-    const DWORD attr = ::GetFileAttributesW(path.c_str());
-    if (attr == INVALID_FILE_ATTRIBUTES || (attr & FILE_ATTRIBUTE_DIRECTORY)) Enable(exePath, true);
+    // The startup entry must launch the copy that is running now, including after the exe was moved or replaced.
+    Enable(exePath, true);
 }
 
 }  // namespace autostart

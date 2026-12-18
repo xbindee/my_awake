@@ -33,7 +33,7 @@ no CPU and very little memory. The interface is in Simplified Chinese.
   running (see [Settings](#settings)).
 - Optionally pauses while the PC is locked or running on battery.
 - Light and dark mode that follow Windows, high contrast support, and sharp text at any display scaling.
-- Portable mode: put an `Awake.ini` file next to the exe and your settings travel with it.
+- Settings stay in `Awake.ini` next to the exe. Awake does not create a settings folder anywhere else.
 - Runs on Windows 10 1809 or later and Windows 11, on x64 and ARM64 PCs.
 
 ## Getting started
@@ -84,8 +84,9 @@ Esc or closing the window throws your changes away.
 **General**
 
 - *Theme*: System default, Light or Dark.
-- *Start Awake when I sign in to Windows*: adds Awake to (or removes it from) your startup apps. If you've turned
-  it off in Task Manager, Settings tells you so rather than quietly overriding your choice.
+- *Start Awake when I sign in to Windows*: adds Awake to (or removes it from) your startup apps. The entry points
+  at the `Awake.exe` that is running now, so moving the program and starting it again updates the path. If you've
+  turned it off in Task Manager, Settings tells you so rather than quietly overriding your choice.
 - *Notification area icons*: **Show all icons** makes every icon in the notification area visible next to the
   clock, not just Awake's, including the ones you hid on purpose. It works straight away (Save and Cancel don't
   affect it), and the line under the button says how many icons it changed. There's no undo: hide an icon again in
@@ -122,10 +123,10 @@ Esc or closing the window throws your changes away.
 
 ### Where your settings live
 
-If there's a file called `Awake.ini` next to `Awake.exe`, Awake uses it (that's portable mode). To make a
-portable copy, just create an empty `Awake.ini` there. Otherwise your settings are kept in
-`%APPDATA%\Awake\Awake.ini`. It's a plain UTF-8 text file; if you edit it by hand and get something wrong, Awake
-falls back to the default value instead of refusing to start.
+Awake always reads and writes `Awake.ini` in the same folder as `Awake.exe`. It does not create `%APPDATA%\Awake`
+or any other settings folder. The folder that holds the exe must be writable. It's a plain UTF-8 text file; if you
+edit it by hand and get something wrong, Awake falls back to the default value instead of refusing to start.
+When *Start Awake when I sign in* is on, the startup entry is updated to the `Awake.exe` that is running now.
 
 ### What's in Awake.ini
 

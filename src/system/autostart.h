@@ -8,7 +8,7 @@ bool IsEnabled();
 bool Enable(const wchar_t* exePath, bool enable);
 // True when the user switched Awake off in Task Manager > Startup apps.
 bool IsDisabledByUser();
-// If the Run entry exists but points to another path (the exe was moved), update it.
+// If the Run entry exists, point it at the exe that is running now.
 void RepairPath(const wchar_t* exePath);
 
 }  // namespace autostart
